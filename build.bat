@@ -1,0 +1,1 @@
+cl main.c user32.lib /Fe:wset.exe
