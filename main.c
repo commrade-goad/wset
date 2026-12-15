@@ -25,20 +25,20 @@ int main(int argc, char **argv) {
         fk.dwFlags = FKF_AVAILABLE;
     } else if (argc == 3) {
         DWORD delay_ms = 0;
-        DWORD repeat_per_ms = 0;
-        if (!parse_dword(argv[1], &delay_ms) || !parse_dword(argv[2], &repeat_per_ms)) {
-            fprintf(stderr, "Invalid numbers. Usage: keyrate <delay_ms> <repeat_per_ms>\n");
+        DWORD repeat_per_hz = 0;
+        if (!parse_dword(argv[1], &delay_hz) || !parse_dword(argv[2], &repeat_per_hz)) {
+            fprintf(stderr, "Invalid numbers. Usage: keyrate <delay_hz> <repeat_per_hz>\n");
             return 1;
         }
         fk.dwFlags = FKF_FILTERKEYSON | FKF_AVAILABLE;
         fk.iWaitMSec = 0;
-        fk.iDelayMSec = delay_ms;
-        fk.iRepeatMSec = 1000 / repeat_per_ms;
+        fk.iDelayMSec = delay_hz;
+        fk.iRepeatMSec = 1000 / repeat_per_hz;
         fk.iBounceMSec = 0;
     } else {
         fprintf(stderr,
                 "Usage:\n"
-                "  keyrate <delay_ms> <repeat_per_ms>   (e.g., keyrate 250 29)\n"
+                "  keyrate <delay_hz> <repeat_per_hz>   (e.g., keyrate 250 29)\n"
                 "  keyrate                          (disable FilterKeys)\n");
         return 1;
     }
@@ -51,7 +51,7 @@ int main(int argc, char **argv) {
     if (argc == 1) {
         printf("FilterKeys disabled.\n");
     } else {
-        printf("Set delay=%lu ms, repeat=%lu ms\n", (unsigned long)fk.iDelayMSec, (unsigned long)fk.iRepeatMSec);
+        printf("Set delay=%lu hz, repeat=%lu ms\n", (unsigned long)fk.iDelayMSec, (unsigned long)fk.iRepeatMSec);
     }
     return 0;
 }
